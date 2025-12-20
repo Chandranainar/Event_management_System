@@ -1,0 +1,47 @@
+event-platform-backend/
+│
+├── alembic/                      # Database Migrations folder
+│   ├── versions/                 # Stores the migration history files
+│   ├── env.py                    # Configures how migrations run (Edited in Step 4.2)
+│   ├── script.py.mako            # Template for migrations
+│   └── README
+│
+├── app/                          # Main Application Logic
+│   ├── __init__.py
+│   ├── main.py                   # App Entry Point (Where FastAPI starts)
+│   │
+│   ├── api/                      # API Endpoints (Routes)
+│   │   ├── __init__.py
+│   │   └── v1/
+│   │       ├── __init__.py
+│   │       └── auth.py           # (Next Step: Login/Register endpoints)
+│   │
+│   ├── core/                     # System Configuration
+│   │   ├── __init__.py
+│   │   ├── config.py             # Loads .env variables
+│   │   └── database.py           # Database connection & session setup
+│   │
+│   ├── models/                   # SQLAlchemy Database Tables (The "Brain")
+│   │   ├── __init__.py
+│   │   ├── approval.py           # Event Manager Request table
+│   │   ├── attendance.py         # Attendance tracking table
+│   │   ├── event.py              # Event & EventSession tables
+│   │   ├── registration.py       # Registration linking User <-> Event
+│   │   └── user.py               # User table
+│   │
+│   ├── schemas/                  # Pydantic Models (Data Validation)
+│   │   ├── __init__.py
+│   │   ├── approval.py           # Schema for Manager requests
+│   │   ├── attendance.py         # Schema for attendance
+│   │   ├── event.py              # Schema for creating/viewing events
+│   │   ├── registration.py       # Schema for registering
+│   │   └── user.py               # Schema for Signup/Login
+│   │
+│   └── services/                 # Business Logic (Optional layer)
+│       └── __init__.py
+│
+├── .env                          # Secrets (DB URL, API Keys) - Never push to Git
+├── .gitignore                    # List of files Git should ignore
+├── alembic.ini                   # Alembic configuration file
+├── Dockerfile                    # Instructions to build the container
+└── requirements.txt              # List of Python libraries
