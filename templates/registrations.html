@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">Event Manager</div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="create_event.html">Create Event</a></li>
+        <li><a href="event_list.html">Event List</a></li>
+        <li><a href="registrations.html" class="active">Registrations</a></li>
+        <li><a href="manage_sessions.html">Manage Sessions</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="close_event.html">Close Event</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Manage Registrations</h1>
+    </div>
+
+    <div class="search-filter">
+      <input type="text" placeholder="Search users...">
+      <select>
+        <option value="">All Status</option>
+        <option value="REQUESTED">Requested</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+      <button class="btn btn-info">Filter</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>User Name</th>
+          <th>Email</th>
+          <th>Event</th>
+          <th>Status</th>
+          <th>Registered At</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John Doe</td>
+          <td>john@example.com</td>
+          <td>AI Workshop</td>
+          <td>REQUESTED</td>
+          <td>2025-12-20</td>
+          <td>
+            <button class="btn btn-success">Approve</button>
+            <button class="btn btn-danger">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Mary Jane</td>
+          <td>mary@example.com</td>
+          <td>Annual Meetup</td>
+          <td>APPROVED</td>
+          <td>2025-12-19</td>
+          <td>
+            <button class="btn btn-warning" disabled>Approved</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

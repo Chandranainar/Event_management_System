@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Manager Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo">Event Manager</div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="create_event.html">Create Event</a></li>
+        <li><a href="event_list.html">Event List</a></li>
+        <li><a href="registrations.html">Registrations</a></li>
+        <li><a href="manage_sessions.html">Manage Sessions</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="close_event.html">Close Event</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>Dashboard</h1>
+      <div class="notifications">
+        <span>Welcome, Organizer!</span>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Events</h3>
+        <p>12</p>
+      </div>
+      <div class="card">
+        <h3>Pending Approvals</h3>
+        <p>5</p>
+      </div>
+      <div class="card">
+        <h3>Registrations</h3>
+        <p>83</p>
+      </div>
+      <div class="card">
+        <h3>Closed Events</h3>
+        <p>3</p>
+      </div>
+    </div>
+
+    <!-- Event Overview Table -->
+    <h2>Upcoming Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Event Name</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Capacity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Annual Meetup</td>
+          <td>Online</td>
+          <td>2025-12-28</td>
+          <td>100</td>
+          <td>Draft</td>
+          <td>
+            <a href="event_details.html" class="btn btn-info">Edit</a>
+            <a href="publish_event.html" class="btn btn-primary">Publish</a>
+          </td>
+        </tr>
+        <tr>
+          <td>AI Workshop</td>
+          <td>Offline</td>
+          <td>2025-12-30</td>
+          <td>50</td>
+          <td>Published</td>
+          <td>
+            <a href="registrations.html" class="btn btn-success">View Registrations</a>
+            <a href="manage_sessions.html" class="btn btn-info">Sessions</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Quick Actions -->
+    <h2>Quick Actions</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Create New Event</h3>
+        <a href="create_event.html" class="btn btn-primary">Create Event</a>
+      </div>
+      <div class="card">
+        <h3>Generate Reports</h3>
+        <a href="report.html" class="btn btn-info">Reports</a>
+      </div>
+      <div class="card">
+        <h3>Close Event</h3>
+        <a href="close_event.html" class="btn btn-danger">Close Event</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

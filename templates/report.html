@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Reports</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">Event Manager</div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="create_event.html">Create Event</a></li>
+        <li><a href="event_list.html">Event List</a></li>
+        <li><a href="registrations.html">Registrations</a></li>
+        <li><a href="manage_sessions.html">Manage Sessions</a></li>
+        <li><a href="report.html" class="active">Reports</a></li>
+        <li><a href="close_event.html">Close Event</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Event Reports</h1>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="cards-container">
+      <div class="card stat-card">
+        <h3>Total Events</h3>
+        <p>12</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Total Registrations</h3>
+        <p>450</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Approved Registrations</h3>
+        <p>380</p>
+      </div>
+      <div class="card stat-card">
+        <h3>Pending Registrations</h3>
+        <p>70</p>
+      </div>
+    </div>
+
+    <!-- Event List Table -->
+    <h2>Event Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Event Name</th>
+          <th>Date</th>
+          <th>Registrations</th>
+          <th>Approved</th>
+          <th>Pending</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI Workshop</td>
+          <td>2025-12-28</td>
+          <td>50</td>
+          <td>45</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>Annual Meetup</td>
+          <td>2025-12-29</td>
+          <td>100</td>
+          <td>90</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Python Bootcamp</td>
+          <td>2025-12-30</td>
+          <td>80</td>
+          <td>70</td>
+          <td>10</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Chart Section -->
+    <h2>Registration Analytics</h2>
+    <div class="chart-container">
+      <canvas id="registrationChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('registrationChart').getContext('2d');
+    const registrationChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['AI Workshop', 'Annual Meetup', 'Python Bootcamp'],
+        datasets: [{
+          label: 'Approved Registrations',
+          data: [45, 90, 70],
+          backgroundColor: '#44bd32'
+        },
+        {
+          label: 'Pending Registrations',
+          data: [5, 10, 10],
+          backgroundColor: '#fbc531'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: 'Event Registration Overview'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

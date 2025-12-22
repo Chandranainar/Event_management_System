@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">Event Manager</div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="create_event.html" class="active">Create Event</a></li>
+        <li><a href="event_list.html">Event List</a></li>
+        <li><a href="registrations.html">Registrations</a></li>
+        <li><a href="manage_sessions.html">Manage Sessions</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="close_event.html">Close Event</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Create Event</h1>
+    </div>
+
+    <form action="#" method="POST">
+      <div class="form-group">
+        <label for="title">Event Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter event title" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Enter event description" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="type">Event Type</label>
+        <select id="type" name="type" required>
+          <option value="">Select Type</option>
+          <option value="ONLINE">Online</option>
+          <option value="OFFLINE">Offline</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="capacity">Capacity</label>
+        <input type="number" id="capacity" name="capacity" placeholder="Enter max participants" required>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Event Date</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="time">Event Time</label>
+        <input type="time" id="time" name="time" required>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location / Meeting Link</label>
+        <input type="text" id="location" name="location" placeholder="Enter meeting link or address">
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary">Save as Draft</button>
+        <button type="submit" class="btn btn-success">Publish</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Sessions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">Event Manager</div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="create_event.html">Create Event</a></li>
+        <li><a href="event_list.html">Event List</a></li>
+        <li><a href="registrations.html">Registrations</a></li>
+        <li><a href="manage_sessions.html" class="active">Manage Sessions</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="close_event.html">Close Event</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Event Sessions</h1>
+    </div>
+
+    <button class="btn btn-success" onclick="document.getElementById('newSession').style.display='block'">Add Session</button>
+
+    <div id="newSession" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="document.getElementById('newSession').style.display='none'">&times;</span>
+        <h2>New Session</h2>
+        <form>
+          <div class="form-group">
+            <label>Session Name</label>
+            <input type="text" name="session_name" required>
+          </div>
+          <div class="form-group">
+            <label>Start Time</label>
+            <input type="datetime-local" name="start_time" required>
+          </div>
+          <div class="form-group">
+            <label>End Time</label>
+            <input type="datetime-local" name="end_time" required>
+          </div>
+          <div class="form-group">
+            <label>Join Link (Optional)</label>
+            <input type="url" name="join_link">
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Create Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Session Name</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Join Link</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Session 1 - AI Basics</td>
+          <td>2025-12-28 10:00</td>
+          <td>2025-12-28 12:00</td>
+          <td><a href="#">Zoom Link</a></td>
+          <td>
+            <button class="btn btn-info">Edit</button>
+            <button class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Session 2 - Advanced AI</td>
+          <td>2025-12-28 13:00</td>
+          <td>2025-12-28 15:00</td>
+          <td><a href="#">Zoom Link</a></td>
+          <td>
+            <button class="btn btn-info">Edit</button>
+            <button class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
