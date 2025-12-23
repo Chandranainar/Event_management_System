@@ -1,41 +1,22 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from pydantic import BaseModel
 from datetime import datetime
-from uuid import UUID
+from typing import Optional
 
-# --- Session Schemas ---
-class EventSessionBase(BaseModel):
-    start_time: datetime
-    end_time: datetime
-    join_link: Optional[str] = None
-    location: Optional[str] = None
-
-class EventSessionCreate(EventSessionBase):
-    pass
-
-class EventSessionResponse(EventSessionBase):
-    id: UUID
-    event_id: UUID
-
-    class Config:
-        from_attributes = True
-
-# --- Event Schemas ---
+# Base properties (shared)
 class EventBase(BaseModel):
     title: str
     description: Optional[str] = None
-    event_type: str = Field(..., pattern="^(ONLINE|OFFLINE)$")
-    capacity: int = Field(..., gt=0)
+    location: str
+    date_time: datetime
 
+# INPUT: What users send to create an event
 class EventCreate(EventBase):
-    sessions: List[EventSessionCreate] # Create sessions WITH event
+    pass
 
+# OUTPUT: What the API sends back to the Home Page
 class EventResponse(EventBase):
-    id: UUID
-    status: str
-    organizer_id: UUID
-    created_at: datetime
-    sessions: List[EventSessionResponse] = []
+    id: int
+    organizer_id: int
 
     class Config:
         from_attributes = True
