@@ -3,11 +3,12 @@ from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select  # <--- NEW: Required for async queries
+from sqlalchemy.orm import selectinload
 from app.core.database import get_db
 from app.core.config import settings
 from app.models.user import User
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/login")
 
 # NOTICE: This function is now 'async def'
 async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)):
@@ -28,7 +29,11 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
     
     # --- NEW ASYNC DATABASE LOGIC ---
     # We use 'await db.execute(select(...))' instead of 'db.query(...)'
-    result = await db.execute(select(User).where(User.email == email))
+    result = await db.execute(
+        select(User)
+        .options(selectinload(User.manager_request))
+        .where(User.email == email)
+    )
     user = result.scalars().first()
     # --------------------------------
     

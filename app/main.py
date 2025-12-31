@@ -1,23 +1,49 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.v1 import auth
-from app.models import event # <--- Add this so Alembic detects it
-app = FastAPI(title="Event Management Platform")
-from app.api.v1 import auth, events # <--- Import events
-# --- NEW: Enable CORS ---
-# ... inside app/main.py ...
-from pydantic import BaseModel, EmailStr
-from fastapi import Depends
-from sqlalchemy.orm import Session
-from app.core.database import get_db
-from app.models.user import User
-from app.api.v1.dependencies import get_current_admin_user
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
+from starlette.requests import Request
+# Database & Config
+from app.core.database import engine, Base
+from app.core.config import settings
+from app.models import user as user_model
+from app.models import request as request_model
+from app.models import event as event_model
+from app.models import registration as registration_model
+from fastapi.staticfiles import StaticFiles
+# Import Schemas with a specific name
+from app.schemas import user as user_schema
+from app.schemas import request as request_schema
+from app.schemas import event as event_schema
+from app.schemas import registration as registration_schema  # Ensure schemas are imported
+# Import Routers
+from app.api.v1 import auth, organizer, events, admin  # We will create admin.py next
 
+# --- LIFESPAN: Database Creation on Startup ---
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print("Startup: Checking Database Tables...")
+    async with engine.begin() as conn:
+        # We import models inside here so SQLAlchemy 'knows' about them before creating
+        from app.models import user, request, event ,registration
+        await conn.run_sync(Base.metadata.create_all)
+    print("Startup: Database Tables Ready.")
+    yield
+    print("Shutdown: Cleaning up...")
+
+# --- APP INSTANCE ---
+app = FastAPI(
+    title="Event Management Platform",
+    version="1.0",
+    lifespan=lifespan
+)
+
+# --- CORS (Configured Once) ---
 origins = [
     "http://localhost:3000",
     "http://localhost:5173",
-    "http://127.0.0.1:3000",    # Add this
-    "http://127.0.0.1:5173",    # Add this
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:5173",
 ]
 
 app.add_middleware(
@@ -28,45 +54,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],  # Allow all methods (POST, GET, PUT, DELETE)
-    allow_headers=["*"],  # Allow all headers (Authorization, etc.)
-)
-# ------------------------
-
-app.include_router(auth.router, prefix="/auth", tags=["Auth"])
-app.include_router(events.router, prefix="/events", tags=["Events"])
+# --- REGISTER ROUTERS ---
+# We use a clean /api/v1 prefix for everything
+app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
+app.include_router(events.router, prefix="/api/v1/events", tags=["Events"])
+app.include_router(organizer.router, prefix="/api/v1/organizer", tags=["Organizer Requests"])
+app.include_router(admin.router, prefix="/api/v1/admin", tags=["Admin"])
+app.mount("/static", StaticFiles(directory="static"), name="static")
 @app.get("/")
 async def root():
     return {"message": "Backend is running. Connect via React!"}
-# schema.py
-class AdminUserEdit(BaseModel):
-    full_name: str | None = None
-    email: EmailStr | None = None
-    is_active: bool | None = None
-
-# main.py
-@app.put("/admin/users/{user_id}")
-def update_user_details(
-    user_id: int, 
-    user_data: AdminUserEdit, 
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_admin_user)
-):
-    user = db.query(models.User).filter(models.User.id == user_id).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-
-    # Update only the fields provided
-    if user_data.full_name:
-        user.full_name = user_data.full_name
-    if user_data.email:
-        user.email = user_data.email
-    if user_data.is_active is not None:
-        user.is_active = user_data.is_active
-
-    db.commit()
-    return {"message": "User details updated successfully"}

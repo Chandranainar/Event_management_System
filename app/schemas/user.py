@@ -20,6 +20,10 @@ class UserResponse(BaseModel):
     name: Optional[str] = None
     email: EmailStr
     role: str
+    # Virtual fields pulled from ManagerRequest via hybrid properties
+    organization_name: Optional[str] = None
+    organization_id: Optional[str] = None
+    id_proof_path: Optional[str] = None
     # We allow this to be an Integer or the String "system"
     created_by: Optional[Union[int, str]] = None 
 
@@ -51,6 +55,31 @@ class RequestResponse(BaseModel):
     # We will need the user's name to show to the Admin
     user_name: str | None = None 
     user_email: str | None = None
+
+    class Config:
+        from_attributes = True
+class UserUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    role: Optional[str] = None
+    is_active: Optional[bool] = None
+
+# app/schemas/user.py
+
+class ManagerProfileResponse(BaseModel):
+    organization_name: str
+    org_id: str
+    id_proof_path: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+class ManagerDetailedResponse(UserResponse):
+    """
+    Inherits from UserResponse and adds the profile details.
+    This will be used for the 'Manage Managers' tab.
+    """
+    manager_profile: Optional[ManagerProfileResponse] = None
 
     class Config:
         from_attributes = True

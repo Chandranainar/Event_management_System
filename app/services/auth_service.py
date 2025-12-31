@@ -19,7 +19,7 @@ async def create_user(db: AsyncSession, user_in: UserCreate):
         name=user_in.name,
         email=user_in.email,
         password_hash=get_password_hash(user_in.password),
-        role="USER",  # Default role
+        role="user",  # Default role
         is_active=True
     )
     
